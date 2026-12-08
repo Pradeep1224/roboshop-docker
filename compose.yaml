@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image:  mongodb:1.0 # docker build
+    build: ./mongodb    #dockerfile exist in this directory
+    container_name: mongodb   #--name mongodb
+
+  catalogue:
+    image: ctalogue:1.0
+    build: ./catalogue
+    container_name: catalogue
+    depends-on:
+    - mongodb
+  redis:
+    container_name: redis
+    image: redis:7.4.12
+  user:
+    image: user:1.0
+    build: ./user
+    container_name: user
+    depends_on:
+    - redis
+    -mongodb
+
+#it creates bridge network named roboshop and defult for all services in this file
+networks:
+  default:
+    driver: bridge
+    name: roboshop
