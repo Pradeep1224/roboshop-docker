@@ -5,5 +5,5 @@ COPY package.json ./
 COPY *.js ./
 RUN npm install
 ENV MONGO_URL="mongodb://mongodb:27017/users" \
-ENV REDIS_URL="redis://redis:6379"
+    REDIS_URL="redis://redis:6379"
 CMD ["node", "server.js"]
