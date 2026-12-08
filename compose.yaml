@@ -19,7 +19,7 @@ services:
     container_name: user
     depends_on:
     - redis
-    -mongodb
+    - mongodb
 
 #it creates bridge network named roboshop and defult for all services in this file
 networks:
