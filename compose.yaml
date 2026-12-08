@@ -8,7 +8,7 @@ services:
     image: ctalogue:1.0
     build: ./catalogue
     container_name: catalogue
-    depends-on:
+    depends_on:
     - mongodb
   redis:
     container_name: redis
