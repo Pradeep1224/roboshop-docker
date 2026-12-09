@@ -41,7 +41,6 @@ services:
     image: shipping:1.0 
     container_name: shipping
     environment:
-      
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
       DB_USER: "shipping"
@@ -53,21 +52,21 @@ services:
     image: rabbitmq:3.13
     container_name: rabbitmq
     environment:
-      RABBITMQ_DEFAULT_USER: roboshop
-      RABBITMQ_DEFAULT_PASS: roboshop123
+      RABBITMQ_DEFAULT_USER: "roboshop"
+      RABBITMQ_DEFAULT_PASS: "roboshop123"
 
   payment:
     build: ./payment
     image: payment:1.0
     container_name: payment
     environment:
-      CART_HOST: cart
-      CART_PORT: 8080
-      USER_HOST: user
-      USER_PORT: 8080
-      AMQP_HOST: rabbitmq
-      AMQP_USER: roboshop
-      AMQP_PASS: roboshop123
+      CART_HOST: "cart"
+      CART_PORT: "8080"
+      USER_HOST: "user"
+      USER_PORT: "8080"
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
     depends_on:
       - rabbitmq
 
