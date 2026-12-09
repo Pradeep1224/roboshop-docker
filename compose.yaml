@@ -5,7 +5,7 @@ services:
     container_name: mongodb   #--name mongodb
 
   catalogue:
-    image: ctalogue:1.0
+    image: catalogue:1.0
     build: ./catalogue
     container_name: catalogue
     depends_on:
@@ -20,7 +20,7 @@ services:
     depends_on:
     - redis
     - mongodb
-  
+    
   cart:
     image: cart:1.0
     build: ./cart
@@ -46,7 +46,7 @@ services:
       DB_USER: "shipping"
       DB_PASSWORD: "RoboShop@1"
     depends_on:
-      - mysql
+    - mysql
 
   rabbitmq:
     image: rabbitmq:3.13
@@ -68,7 +68,7 @@ services:
       AMQP_USER: "roboshop"
       AMQP_PASS: "roboshop123"
     depends_on:
-      - rabbitmq
+    - rabbitmq
 
   frontend:
     build: ./frontend
@@ -77,11 +77,11 @@ services:
     ports:
       - "80:80"     #-p 80:80
     depends_on:
-      - catalogue
-      - user
-      - cart 
-      - shipping
-      - payment
+    - catalogue
+    - user
+    - cart 
+    - shipping
+    - payment
 #it creates bridge network named roboshop and defult for all services in this file
 networks:
   default:
