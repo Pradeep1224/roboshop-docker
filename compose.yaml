@@ -8,6 +8,8 @@ services:
     image: catalogue:1.0
     build: ./catalogue
     container_name: catalogue
+    environment:
+      MONGO_URL: mongodb://mongodb:27017/catalogue
     depends_on:
     - mongodb
   redis:
@@ -47,13 +49,14 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
     - mysql
+ 
 
   rabbitmq:
     image: rabbitmq:3.13
     container_name: rabbitmq
     environment:
-      RABBITMQ_DEFAULT_USER: "roboshop"
-      RABBITMQ_DEFAULT_PASS: "roboshop123"
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
 
   payment:
     build: ./payment
