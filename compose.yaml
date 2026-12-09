@@ -8,8 +8,7 @@ services:
     image: catalogue:1.0
     build: ./catalogue
     container_name: catalogue
-    # environment:
-    #   MONGO_URL: mongodb://mongodb:27017/catalogue
+
     depends_on:
     - mongodb
   redis:
@@ -31,6 +30,9 @@ services:
       REDIS_HOST: "redis" 
       CATALOGUE_HOST: "catalogue" 
       CATALOGUE_PORT: "8080"
+    depends_on:
+      - redis
+      - catalogue
 
   mysql:
     image: mysql:1.0
@@ -72,6 +74,8 @@ services:
       AMQP_PASS: "roboshop123"
     depends_on:
     - rabbitmq
+    - cart
+    - user
 
   frontend:
     build: ./frontend
