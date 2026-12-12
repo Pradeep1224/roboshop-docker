@@ -1,16 +1,16 @@
 services:
   mongodb:
-    image:  pradeep62/mongodb:1.0 # docker build
-    build: ./mongodb    #dockerfile exist in this directory
-    container_name: mongodb   #--name mongodb
+    image: joindevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    build: ./mongodb # Dockerfile exists in this root folder ./mongodb
+    container_name: mongodb # --name mongodb
     volumes:
     - mongodb-data:/data/db
-
   catalogue:
-    image: pradeep62/catalogue:1.0
     build: ./catalogue
+    image: joindevops/catalogue:1.0.0
     container_name: catalogue
-
+    environment:
+      MONGO_URL: mongodb://mongodb:27017/catalogue
     depends_on:
     - mongodb
   redis:
@@ -19,28 +19,26 @@ services:
     volumes:
     - redis-data:/data
   user:
-    image: pradeep62/user:1.0
+    image: joindevops/user:1.0.0
     build: ./user
     container_name: user
+    environment:
+      MONGO_URL: "mongodb://mongodb:27017/users" 
+      REDIS_URL: "redis://redis:6379"
     depends_on:
     - redis
     - mongodb
-    
   cart:
-    image: pradeep62/cart:1.0
     build: ./cart
+    image: joindevops/cart:1.0.0
     container_name: cart
     environment:
-      REDIS_HOST: "redis" 
-      CATALOGUE_HOST: "catalogue" 
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
-    depends_on:
-      - redis
-      - catalogue
-
   mysql:
-    image: pradeep62/mysql:1.0
     build: ./mysql
+    image: joindevops/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -48,8 +46,8 @@ services:
     - mysql-data:/var/lib/mysql
   shipping:
     build: ./shipping
-    image: pradeep62/shipping:1.0 
     container_name: shipping
+    image: joindevops/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -57,8 +55,6 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
     - mysql
- 
-
   rabbitmq:
     image: rabbitmq:3.13
     container_name: rabbitmq
@@ -67,12 +63,10 @@ services:
       RABBITMQ_DEFAULT_PASS: roboshop123
     volumes:
     - rabbitmq-data:/var/lib/rabbitmq
-
   payment:
-    build: ./payment
-    image: pradeep62/payment:1.0
+    image: joindevops/payment:1.0.0
     container_name: payment
-    restart: unless-stopped
+    build: ./payment
     environment:
       CART_HOST: "cart"
       CART_PORT: "8080"
@@ -83,29 +77,25 @@ services:
       AMQP_PASS: "roboshop123"
     depends_on:
     - rabbitmq
-    - cart
-    - user
-
   frontend:
-    build: ./frontend
-    image: pradeep62/frontend:1.0
+    image: joindevops/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
-    ports:
-    - "80:80"     #-p 80:80
+    build: ./frontend
+    ports: # -p 80:80
+    - "80:80"
     depends_on:
     - catalogue
     - user
-    - cart 
+    - cart
     - shipping
     - payment
-#it creates bridge network named roboshop and defult for all services in this file
+# docker network create roboshop
 networks:
   default:
     driver: bridge
     name: roboshop
-
 volumes:
-  mongodb-data:  #docker volume create mongodb-data
+  mongodb-data: # docker volume create mongodb-data
   redis-data:
   mysql-data:
   rabbitmq-data:
