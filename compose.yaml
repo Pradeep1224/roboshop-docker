@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image:  mongodb:1.0 # docker build
+    image:  pradeep62/mongodb:1.0 # docker build
     build: ./mongodb    #dockerfile exist in this directory
     container_name: mongodb   #--name mongodb
     volumes:
       -mongodb-data: /data/db
 
   catalogue:
-    image: catalogue:1.0
+    image: pradeep62/catalogue:1.0
     build: ./catalogue
     container_name: catalogue
 
@@ -19,7 +19,7 @@ services:
     volumes:
     - redis-data: /data
   user:
-    image: user:1.0
+    image: pradeep62/user:1.0
     build: ./user
     container_name: user
     depends_on:
@@ -27,7 +27,7 @@ services:
     - mongodb
     
   cart:
-    image: cart:1.0
+    image: pradeep62/cart:1.0
     build: ./cart
     container_name: cart
     environment:
@@ -39,7 +39,7 @@ services:
       - catalogue
 
   mysql:
-    image: mysql:1.0
+    image: pradeep62/mysql:1.0
     build: ./mysql
     container_name: mysql
     environment:
@@ -48,7 +48,7 @@ services:
       - mysql-data: /var/lib/mysql
   shipping:
     build: ./shipping
-    image: shipping:1.0 
+    image: pradeep62/shipping:1.0 
     container_name: shipping
     environment:
       CART_ENDPOINT: "cart:8080"
@@ -70,7 +70,7 @@ services:
 
   payment:
     build: ./payment
-    image: payment:1.0
+    image: pradeep62/payment:1.0
     container_name: payment
     restart: unless-stopped
     environment:
@@ -88,7 +88,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: frontend:1.0
+    image: pradeep62/frontend:1.0
     container_name: frontend
     ports:
     - "80:80"     #-p 80:80
