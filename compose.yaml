@@ -36,6 +36,9 @@ services:
       REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
+    depends_on:
+      - redis
+      - catalogue
   mysql:
     build: ./mysql
     image: joindevops/mysql:1.0.0
@@ -55,6 +58,7 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
     - mysql
+    - cart
   rabbitmq:
     image: rabbitmq:3.13
     container_name: rabbitmq
@@ -77,6 +81,8 @@ services:
       AMQP_PASS: "roboshop123"
     depends_on:
     - rabbitmq
+    - user
+    - cart
   frontend:
     image: joindevops/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
