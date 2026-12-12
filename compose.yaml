@@ -108,4 +108,4 @@ volumes:
   mongodb-data:  #docker volume create mongodb-data
   redis-data:
   mysql-data:
-  rabbtitmq-data:
+  rabbitmq-data:
